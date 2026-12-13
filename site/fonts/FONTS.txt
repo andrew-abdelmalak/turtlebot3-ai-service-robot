@@ -1,0 +1,5 @@
+Self-hosted Latin WOFF2 subsets (no external font requests):
+- panel-narrow.woff2: Liberation Sans Narrow Bold (Liberation Fonts, SIL Open Font License 1.1)
+- source-sans-3-roman.woff2: Source Sans 3 variable roman (Adobe, SIL Open Font License 1.1)
+- source-sans-3-italic.woff2: Source Sans 3 variable italic (Adobe, SIL Open Font License 1.1)
+- source-code-pro.woff2: Source Code Pro variable (Adobe, SIL Open Font License 1.1)

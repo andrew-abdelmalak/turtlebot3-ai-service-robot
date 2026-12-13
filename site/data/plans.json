@@ -1,0 +1,751 @@
+{
+  "generated_on": "2026-12-13",
+  "planner": "Fast Downward (aibasel/downward, astar(lmcut())) via uv run tb3-planner --dry-run",
+  "notice": "Pre-generated real planner outputs replayed in the browser. Not a live planner and not the robot.",
+  "world": {
+    "initial_robot_room": "livingroom",
+    "rooms": [
+      "kitchen",
+      "diningroom",
+      "livingroom",
+      "bedroom",
+      "storage",
+      "bathroom"
+    ],
+    "coordinates": {
+      "storage": [
+        -4.5,
+        -1.5
+      ],
+      "livingroom": [
+        -1.0,
+        1.5
+      ],
+      "diningroom": [
+        6.0,
+        1.0
+      ],
+      "bathroom": [
+        3.0,
+        5.0
+      ],
+      "bedroom": [
+        -4.5,
+        3.5
+      ],
+      "kitchen": [
+        8.5,
+        -1.5
+      ]
+    },
+    "edges": [
+      [
+        "bedroom",
+        "storage"
+      ],
+      [
+        "bedroom",
+        "livingroom"
+      ],
+      [
+        "diningroom",
+        "livingroom"
+      ],
+      [
+        "bathroom",
+        "diningroom"
+      ],
+      [
+        "diningroom",
+        "kitchen"
+      ]
+    ],
+    "objects": {
+      "cup": "kitchen",
+      "pan": "kitchen",
+      "plate": "diningroom",
+      "notebook": "diningroom",
+      "bottle": "livingroom",
+      "remote": "livingroom",
+      "book": "bedroom",
+      "phone": "bedroom",
+      "keys": "storage",
+      "towel": "bathroom"
+    },
+    "map": {
+      "resolution": 0.05,
+      "origin": [
+        -5.9,
+        -5.13,
+        0.0
+      ],
+      "width": 318,
+      "height": 228,
+      "source": "ros/tb3_course_assets/maps/map.pgm"
+    }
+  },
+  "plans": [
+    {
+      "id": "cup-storage",
+      "goal": "at cup storage",
+      "label": "at cup storage",
+      "kind": "at",
+      "summary": "Benchmark goal from the paper: fetch the cup from the kitchen and place it in storage.",
+      "target_object": "cup",
+      "target_room": "storage",
+      "command": "uv run tb3-planner --dry-run --goal \"at cup storage\"",
+      "step_count": 8,
+      "rooms_visited": [
+        "livingroom",
+        "diningroom",
+        "kitchen",
+        "bedroom",
+        "storage"
+      ],
+      "fail_step_index": 4,
+      "fail_note": "Matches our recorded run where a stub ros2 command exits 1 on step 5.",
+      "solver": {
+        "plan_length": 8,
+        "plan_cost": 8,
+        "expanded": 11,
+        "evaluated": 24,
+        "generated": 32,
+        "initial_h": 6,
+        "search_time_s": 0.000892,
+        "total_time_s": 0.002919,
+        "operators": 130,
+        "facts": 87,
+        "variables": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "diningroom"
+          ],
+          "text": "move livingroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "kitchen"
+          ],
+          "text": "move diningroom kitchen",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=8.5 -p y:=-1.5 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "kitchen",
+          "target_xy": [
+            8.5,
+            -1.5
+          ]
+        },
+        {
+          "index": 3,
+          "action": "pick",
+          "args": [
+            "cup",
+            "kitchen"
+          ],
+          "text": "pick cup kitchen",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"close\"",
+          "object": "cup",
+          "room": "kitchen"
+        },
+        {
+          "index": 4,
+          "action": "move",
+          "args": [
+            "kitchen",
+            "diningroom"
+          ],
+          "text": "move kitchen diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "kitchen",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 5,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "livingroom"
+          ],
+          "text": "move diningroom livingroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-1.0 -p y:=1.5 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "livingroom",
+          "target_xy": [
+            -1.0,
+            1.5
+          ]
+        },
+        {
+          "index": 6,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "bedroom"
+          ],
+          "text": "move livingroom bedroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=3.5 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "bedroom",
+          "target_xy": [
+            -4.5,
+            3.5
+          ]
+        },
+        {
+          "index": 7,
+          "action": "move",
+          "args": [
+            "bedroom",
+            "storage"
+          ],
+          "text": "move bedroom storage",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=-1.5 -p yaw:=0.0",
+          "from": "bedroom",
+          "to": "storage",
+          "target_xy": [
+            -4.5,
+            -1.5
+          ]
+        },
+        {
+          "index": 8,
+          "action": "place",
+          "args": [
+            "cup",
+            "storage"
+          ],
+          "text": "place cup storage",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"open\"",
+          "object": "cup",
+          "room": "storage"
+        }
+      ]
+    },
+    {
+      "id": "towel-bedroom",
+      "goal": "at towel bedroom",
+      "label": "at towel bedroom",
+      "kind": "at",
+      "summary": "Uses the bathroom branch: fetch the towel from the bathroom and place it in the bedroom.",
+      "target_object": "towel",
+      "target_room": "bedroom",
+      "command": "uv run tb3-planner --dry-run --goal \"at towel bedroom\"",
+      "step_count": 7,
+      "rooms_visited": [
+        "livingroom",
+        "diningroom",
+        "bathroom",
+        "bedroom"
+      ],
+      "fail_step_index": 3,
+      "fail_note": "Illustrates executor.py aborting on a non-zero ROS 2 exit (no automatic re-planning).",
+      "solver": {
+        "plan_length": 7,
+        "plan_cost": 7,
+        "expanded": 9,
+        "evaluated": 21,
+        "generated": 27,
+        "initial_h": 5,
+        "search_time_s": 0.000845,
+        "total_time_s": 0.002896,
+        "operators": 130,
+        "facts": 87,
+        "variables": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "diningroom"
+          ],
+          "text": "move livingroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "bathroom"
+          ],
+          "text": "move diningroom bathroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=3.0 -p y:=5.0 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "bathroom",
+          "target_xy": [
+            3.0,
+            5.0
+          ]
+        },
+        {
+          "index": 3,
+          "action": "pick",
+          "args": [
+            "towel",
+            "bathroom"
+          ],
+          "text": "pick towel bathroom",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"close\"",
+          "object": "towel",
+          "room": "bathroom"
+        },
+        {
+          "index": 4,
+          "action": "move",
+          "args": [
+            "bathroom",
+            "diningroom"
+          ],
+          "text": "move bathroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "bathroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 5,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "livingroom"
+          ],
+          "text": "move diningroom livingroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-1.0 -p y:=1.5 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "livingroom",
+          "target_xy": [
+            -1.0,
+            1.5
+          ]
+        },
+        {
+          "index": 6,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "bedroom"
+          ],
+          "text": "move livingroom bedroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=3.5 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "bedroom",
+          "target_xy": [
+            -4.5,
+            3.5
+          ]
+        },
+        {
+          "index": 7,
+          "action": "place",
+          "args": [
+            "towel",
+            "bedroom"
+          ],
+          "text": "place towel bedroom",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"open\"",
+          "object": "towel",
+          "room": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "keys-kitchen",
+      "goal": "at keys kitchen",
+      "label": "at keys kitchen",
+      "kind": "at",
+      "summary": "Full apartment traverse in reverse: pick the keys in storage and bring them to the kitchen.",
+      "target_object": "keys",
+      "target_room": "kitchen",
+      "command": "uv run tb3-planner --dry-run --goal \"at keys kitchen\"",
+      "step_count": 8,
+      "rooms_visited": [
+        "livingroom",
+        "bedroom",
+        "storage",
+        "diningroom",
+        "kitchen"
+      ],
+      "fail_step_index": 4,
+      "fail_note": "Illustrates executor.py aborting on a non-zero ROS 2 exit (no automatic re-planning).",
+      "solver": {
+        "plan_length": 8,
+        "plan_cost": 8,
+        "expanded": 10,
+        "evaluated": 22,
+        "generated": 29,
+        "initial_h": 6,
+        "search_time_s": 0.000977,
+        "total_time_s": 0.003108,
+        "operators": 130,
+        "facts": 87,
+        "variables": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "bedroom"
+          ],
+          "text": "move livingroom bedroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=3.5 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "bedroom",
+          "target_xy": [
+            -4.5,
+            3.5
+          ]
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "args": [
+            "bedroom",
+            "storage"
+          ],
+          "text": "move bedroom storage",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=-1.5 -p yaw:=0.0",
+          "from": "bedroom",
+          "to": "storage",
+          "target_xy": [
+            -4.5,
+            -1.5
+          ]
+        },
+        {
+          "index": 3,
+          "action": "pick",
+          "args": [
+            "keys",
+            "storage"
+          ],
+          "text": "pick keys storage",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"close\"",
+          "object": "keys",
+          "room": "storage"
+        },
+        {
+          "index": 4,
+          "action": "move",
+          "args": [
+            "storage",
+            "bedroom"
+          ],
+          "text": "move storage bedroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=3.5 -p yaw:=0.0",
+          "from": "storage",
+          "to": "bedroom",
+          "target_xy": [
+            -4.5,
+            3.5
+          ]
+        },
+        {
+          "index": 5,
+          "action": "move",
+          "args": [
+            "bedroom",
+            "livingroom"
+          ],
+          "text": "move bedroom livingroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-1.0 -p y:=1.5 -p yaw:=0.0",
+          "from": "bedroom",
+          "to": "livingroom",
+          "target_xy": [
+            -1.0,
+            1.5
+          ]
+        },
+        {
+          "index": 6,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "diningroom"
+          ],
+          "text": "move livingroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 7,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "kitchen"
+          ],
+          "text": "move diningroom kitchen",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=8.5 -p y:=-1.5 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "kitchen",
+          "target_xy": [
+            8.5,
+            -1.5
+          ]
+        },
+        {
+          "index": 8,
+          "action": "place",
+          "args": [
+            "keys",
+            "kitchen"
+          ],
+          "text": "place keys kitchen",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"open\"",
+          "object": "keys",
+          "room": "kitchen"
+        }
+      ]
+    },
+    {
+      "id": "bottle-bathroom",
+      "goal": "at bottle bathroom",
+      "label": "at bottle bathroom",
+      "kind": "at",
+      "summary": "Immediate pick in the starting room (livingroom), then deliver to the bathroom.",
+      "target_object": "bottle",
+      "target_room": "bathroom",
+      "command": "uv run tb3-planner --dry-run --goal \"at bottle bathroom\"",
+      "step_count": 4,
+      "rooms_visited": [
+        "livingroom",
+        "diningroom",
+        "bathroom"
+      ],
+      "fail_step_index": 2,
+      "fail_note": "Illustrates executor.py aborting on a non-zero ROS 2 exit (no automatic re-planning).",
+      "solver": {
+        "plan_length": 4,
+        "plan_cost": 4,
+        "expanded": 5,
+        "evaluated": 11,
+        "generated": 13,
+        "initial_h": 4,
+        "search_time_s": 0.00049,
+        "total_time_s": 0.002626,
+        "operators": 130,
+        "facts": 87,
+        "variables": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "pick",
+          "args": [
+            "bottle",
+            "livingroom"
+          ],
+          "text": "pick bottle livingroom",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"close\"",
+          "object": "bottle",
+          "room": "livingroom"
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "diningroom"
+          ],
+          "text": "move livingroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 3,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "bathroom"
+          ],
+          "text": "move diningroom bathroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=3.0 -p y:=5.0 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "bathroom",
+          "target_xy": [
+            3.0,
+            5.0
+          ]
+        },
+        {
+          "index": 4,
+          "action": "place",
+          "args": [
+            "bottle",
+            "bathroom"
+          ],
+          "text": "place bottle bathroom",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"open\"",
+          "object": "bottle",
+          "room": "bathroom"
+        }
+      ]
+    },
+    {
+      "id": "holding-phone",
+      "goal": "holding phone",
+      "label": "holding phone",
+      "kind": "holding",
+      "summary": "Holding goal: drive to the bedroom and pick up the phone without placing it.",
+      "target_object": "phone",
+      "target_room": null,
+      "command": "uv run tb3-planner --dry-run --goal \"holding phone\"",
+      "step_count": 2,
+      "rooms_visited": [
+        "livingroom",
+        "bedroom"
+      ],
+      "fail_step_index": 0,
+      "fail_note": "Illustrates executor.py aborting on a non-zero ROS 2 exit (no automatic re-planning).",
+      "solver": {
+        "plan_length": 2,
+        "plan_cost": 2,
+        "expanded": 3,
+        "evaluated": 8,
+        "generated": 8,
+        "initial_h": 2,
+        "search_time_s": 0.000386,
+        "total_time_s": 0.002424,
+        "operators": 130,
+        "facts": 87,
+        "variables": 12
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "bedroom"
+          ],
+          "text": "move livingroom bedroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=-4.5 -p y:=3.5 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "bedroom",
+          "target_xy": [
+            -4.5,
+            3.5
+          ]
+        },
+        {
+          "index": 2,
+          "action": "pick",
+          "args": [
+            "phone",
+            "bedroom"
+          ],
+          "text": "pick phone bedroom",
+          "ros_command": "ros2 run tb3_service_robot gripper_node --ros-args -p state:=\"close\"",
+          "object": "phone",
+          "room": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "robot-at-bathroom",
+      "goal": "robot-at bathroom",
+      "label": "robot-at bathroom",
+      "kind": "robot-at",
+      "summary": "Navigation-only goal: drive from the living room through the dining room to the bathroom.",
+      "target_object": null,
+      "target_room": "bathroom",
+      "command": "uv run tb3-planner --dry-run --goal \"robot-at bathroom\"",
+      "step_count": 2,
+      "rooms_visited": [
+        "livingroom",
+        "diningroom",
+        "bathroom"
+      ],
+      "fail_step_index": 1,
+      "fail_note": "Illustrates executor.py aborting on a non-zero ROS 2 exit (no automatic re-planning).",
+      "solver": {
+        "plan_length": 2,
+        "plan_cost": 2,
+        "expanded": 3,
+        "evaluated": 5,
+        "generated": 5,
+        "initial_h": 2,
+        "search_time_s": 0.00028,
+        "total_time_s": 0.00168,
+        "operators": 10,
+        "facts": 6,
+        "variables": 1
+      },
+      "steps": [
+        {
+          "index": 1,
+          "action": "move",
+          "args": [
+            "livingroom",
+            "diningroom"
+          ],
+          "text": "move livingroom diningroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=6.0 -p y:=1.0 -p yaw:=0.0",
+          "from": "livingroom",
+          "to": "diningroom",
+          "target_xy": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "index": 2,
+          "action": "move",
+          "args": [
+            "diningroom",
+            "bathroom"
+          ],
+          "text": "move diningroom bathroom",
+          "ros_command": "ros2 run tb3_service_robot navigation_node --ros-args -p x:=3.0 -p y:=5.0 -p yaw:=0.0",
+          "from": "diningroom",
+          "to": "bathroom",
+          "target_xy": [
+            3.0,
+            5.0
+          ]
+        }
+      ]
+    }
+  ]
+}
