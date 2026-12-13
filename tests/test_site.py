@@ -1,10 +1,11 @@
-"""Tests verifying static site assets, chart data files, and SLAM map export fidelity."""
+"""Tests verifying static site assets, chart data files, SLAM map export fidelity, and Ask the paper."""
 
 from __future__ import annotations
 
 import json
 import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from tools.export_site_data import (
     build_slam_map_payload,
@@ -28,9 +29,24 @@ def test_site_index_has_no_removed_slam_png_and_all_local_refs_exist() -> None:
     for attr in ("src", "href"):
         for match in re.finditer(rf'{attr}="([^"]+)"', html):
             target = match.group(1)
-            if target.startswith(("http://", "https://", "#", "mailto:")):
+            if target.startswith(("http://", "https://")):
+                assert not (target.lower().endswith(".pdf") and "/blob/" in target), (
+                    f"PDF must be served via PDF.js viewer, not GitHub blob: {target}"
+                )
                 continue
-            assert (SITE_DIR / target).exists(), f"Missing local site reference: {target}"
+            if target.startswith(("#", "mailto:")):
+                continue
+
+            parsed = urlsplit(target)
+            if parsed.path == "pdfjs/web/viewer.html":
+                file_args = parse_qs(parsed.query).get("file", [])
+                assert len(file_args) == 1, f"Expected ?file= on PDF.js link: {target}"
+                pdf_target = (SITE_DIR / "pdfjs" / "web" / file_args[0]).resolve()
+                expected_docs_pdf = (REPO_ROOT / "docs" / pdf_target.name).resolve()
+                assert expected_docs_pdf.is_file(), f"PDF target for {attr}={target!r} not found at {expected_docs_pdf}"
+                continue
+
+            assert (SITE_DIR / parsed.path).exists(), f"Missing local site reference: {target}"
 
 
 def test_site_data_files_exist_and_parse() -> None:
@@ -79,3 +95,46 @@ def test_slam_map_json_matches_export_script_and_pgm() -> None:
         "unknown": 31232,
         "total": 72504,
     }
+
+
+def test_ask_the_paper_assets_and_markup() -> None:
+    """Verify Ask the paper markup, self-hosted vendor manifest, search index, and no em dashes."""
+    html = (SITE_DIR / "index.html").read_text(encoding="utf-8")
+    assert "\u2014" not in html, "Found em dash (U+2014) in site/index.html"
+    for needle in (
+        'href="#ask"',
+        'id="ask"',
+        'id="ask-form"',
+        'id="ask-input"',
+        'id="ask-status"',
+        'id="ask-results"',
+        'src="ask.js"',
+        "pdfjs/web/viewer.html?file=../../docs/AI_Robotics_Planning.pdf",
+    ):
+        assert needle in html, f"Expected {needle!r} in site/index.html"
+
+    css = (SITE_DIR / "style.css").read_text(encoding="utf-8")
+    assert "\u2014" not in css, "Found em dash (U+2014) in site/style.css"
+
+    ask_js = (SITE_DIR / "ask.js").read_text(encoding="utf-8")
+    assert "\u2014" not in ask_js, "Found em dash (U+2014) in site/ask.js"
+    assert "cdn.jsdelivr.net" not in ask_js
+    assert "unpkg.com" not in ask_js
+    assert "./vendor/transformers/transformers.min.js" in ask_js
+
+    index_raw = (SITE_DIR / "search-index.json").read_text(encoding="utf-8")
+    assert "\u2014" not in index_raw, "Found em dash (U+2014) in site/search-index.json"
+    index = json.loads(index_raw)
+    assert index["model"] == "Xenova/all-MiniLM-L6-v2"
+    assert index["dtype"] == "q8"
+    assert len(index["passages"]) > 0
+
+    vendor = json.loads((REPO_ROOT / "scripts" / "vendor.json").read_text(encoding="utf-8"))
+    paths = {entry["path"] for entry in vendor["files"]}
+    assert {
+        "transformers/transformers.min.js",
+        "ort/ort-wasm-simd-threaded.asyncify.mjs",
+        "ort/ort-wasm-simd-threaded.asyncify.wasm",
+    } <= paths
+    for entry in vendor["files"]:
+        assert re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]), f"Bad sha256 for {entry['path']}"
