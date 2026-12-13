@@ -28,6 +28,7 @@
       <a href="#evidence">Evidence</a>
       <a href="#system">System</a>
       <a href="#ledger">Checks</a>
+      <a href="#ask">Ask</a>
       <a href="#team">Who we are</a>
     </nav>
     <button class="theme-btn" type="button" id="theme" aria-label="Switch to dark theme">
@@ -47,7 +48,7 @@
           <p class="sim-plate"><b>Simulation only</b><span>Gazebo Classic, no physical robot.</span></p>
           <div class="links">
             <a class="btn primary" href="https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot">Code on GitHub</a>
-            <a class="btn" href="https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/blob/main/docs/AI_Robotics_Planning.pdf">Paper (PDF)</a>
+            <a class="btn" href="pdfjs/web/viewer.html?file=../../docs/AI_Robotics_Planning.pdf">Paper (PDF)</a>
           </div>
         </div>
       </div>
@@ -217,7 +218,7 @@ Holding: None</span>   cup: storage</pre>
       <div><strong>8 steps</strong><span>optimal plan for <code>at cup storage</code> (cost 8, 5 rooms)</span></div>
       <div><strong>6 rooms</strong><span>5 doorways, 10 tracked objects in <code>world_model.py</code></span></div>
       <div><strong>0.30 m</strong><span>Nav2 arrival tolerance in <code>navigation_node.py</code></span></div>
-      <div><strong>21 tests</strong><span>pytest suite in CI, plus ROS 2 <code>colcon test</code></span></div>
+      <div><strong>31 tests</strong><span>pytest suite in CI, plus ROS 2 <code>colcon test</code></span></div>
     </div>
 
     <div class="two">
@@ -386,7 +387,7 @@ Holding: None</span>   cup: storage</pre>
           <tr><td>Multi-room Nav2 navigation with 0.30 m arrival tolerance.</td><td><code>navigation_node.py</code>; paper Fig. 3</td><td><span class="tag gz">Gazebo</span></td></tr>
           <tr><td>Three-phase OpenManipulator pick-and-place using fixed joint presets.</td><td><code>gripper_node.py</code>; paper Fig. 4</td><td><span class="tag gz">Gazebo</span></td></tr>
           <tr><td>End-to-end execution of <code>at cup storage</code> across five rooms.</td><td>Paper Sec. IV-C and Fig. 2</td><td><span class="tag gz">Gazebo</span></td></tr>
-          <tr><td>Fast Downward finds minimum-cost plans for all three goal types.</td><td>21 pytest tests in CI; six runs in <code>data/plans.json</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
+          <tr><td>Fast Downward finds minimum-cost plans for all three goal types.</td><td>31 pytest tests in CI; six runs in <code>data/plans.json</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
           <tr><td>Knowledge base mutates only on exit code 0 and aborts on failure.</td><td><code>test_closed_loop_aborts_without_mutating_kb_after_failed_step</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
           <tr><td>ROS 2 nodes return exit code 1 when Nav2 or arm/gripper actions fail.</td><td>Unit tests with stubbed ROS 2 clients; <code>colcon build</code> and <code>colcon test</code> in Humble container</td><td><span class="tag ci">CI</span></td></tr>
           <tr><td>All six room coordinates land on free cells (pixel 254) of <code>map.pgm</code>.</td><td><code>test_room_coordinates_land_on_free_space_in_slam_map</code></td><td><span class="tag ci">CI</span></td></tr>
@@ -398,6 +399,29 @@ Holding: None</span>   cup: storage</pre>
           <tr><td>Repeated-trial success rates, timing, or path lengths.</td><td>The paper reports demonstrations, not statistical trials.</td><td><span class="tag no">Not measured</span></td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="sec" id="ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">Ask the paper</h2>
+    <p class="lede">Search our 3-page IEEE paper in your browser. It returns the three passages closest in meaning to your question, links directly to their pages in the PDF, and never generates an answer of its own.</p>
+    <div class="ask-box">
+      <form class="ask-form" id="ask-form" role="search">
+        <label class="ask-label" for="ask-input">Your question</label>
+        <div class="ask-row">
+          <input id="ask-input" type="search" placeholder="Why was a 0.30 m navigation tolerance chosen?" autocomplete="off" enterkeyhint="search" maxlength="200" required>
+          <button type="submit" class="btn primary ask-submit">Search</button>
+        </div>
+      </form>
+      <div class="ask-try">
+        <span>Try</span>
+        <button type="button" data-ask>Why is the Knowledge Base updated only after physical execution?</button>
+        <button type="button" data-ask>Why was a 0.30 m navigation tolerance chosen?</button>
+        <button type="button" data-ask>What are the three phases of the manipulation sequence?</button>
+      </div>
+      <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
+      <ol class="ask-results" id="ask-results" aria-label="Matching passages"></ol>
+      <p class="ask-quality note" id="ask-quality">Tested on 16 paper questions: 16 of 16 answered in the top three (hit@3 = 1.000).</p>
     </div>
   </section>
 
@@ -420,7 +444,7 @@ Holding: None</span>   cup: storage</pre>
 uv run tb3-planner --dry-run --goal "at cup storage"</code></pre>
         <div class="links" style="margin-top:1rem">
           <a class="btn primary" href="https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot">Code on GitHub</a>
-          <a class="btn" href="https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/blob/main/docs/AI_Robotics_Planning.pdf">Paper (PDF)</a>
+          <a class="btn" href="pdfjs/web/viewer.html?file=../../docs/AI_Robotics_Planning.pdf">Paper (PDF)</a>
           <a class="btn" href="https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/releases/tag/v1.1.0">Release v1.1.0</a>
         </div>
       </div>
@@ -434,5 +458,6 @@ uv run tb3-planner --dry-run --goal "at cup storage"</code></pre>
 </footer>
 
 <script src="app.js" defer></script>
+<script type="module" src="ask.js"></script>
 </body>
 </html>

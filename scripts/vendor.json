@@ -1,0 +1,26 @@
+{
+  "comment": "Third-party browser files the site serves itself, from npm package tarballs checked against the registry. Versions follow package.json (the ONNX runtime follows transformers.js); after a version bump, run: python3 scripts/fetch_vendor.py --update",
+  "files": [
+    {
+      "package": "@huggingface/transformers",
+      "version": "4.3.2",
+      "file": "dist/transformers.min.js",
+      "path": "transformers/transformers.min.js",
+      "sha256": "8b5a3171f8876bab2b1820a7d65eb87628e3d30bb5ea85b9dd398e76eb34decb"
+    },
+    {
+      "package": "onnxruntime-web",
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "file": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "path": "ort/ort-wasm-simd-threaded.asyncify.mjs",
+      "sha256": "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611"
+    },
+    {
+      "package": "onnxruntime-web",
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "file": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "path": "ort/ort-wasm-simd-threaded.asyncify.wasm",
+      "sha256": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082"
+    }
+  ]
+}

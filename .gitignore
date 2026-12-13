@@ -83,3 +83,8 @@ planning/output/
 *.tar.bz2
 *.rar
 *.7z
+
+# ========================
+# Third-Party Site Vendor Files (fetched by scripts/fetch_vendor.py)
+# ========================
+site/vendor/
