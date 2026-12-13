@@ -16,7 +16,14 @@ We built this three-layer system to connect symbolic task planning with mobile m
 
 You can run the full PDDL generator, Fast Downward A* planner, and closed-loop KB updates on any host with Python 3.10+ and [uv](https://docs.astral.sh/uv/), using Docker for Fast Downward without installing ROS 2 or Gazebo.
 
-1. Pull the pinned Fast Downward image and create a `fast-downward` wrapper on your `PATH`:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot.git
+cd turtlebot3-ai-service-robot
+```
+
+2. Pull the pinned Fast Downward image and create a `fast-downward` wrapper on your `PATH`:
 
 ```bash
 docker pull aibasel/downward@sha256:328732c5cb87e8c34f477a88a4f99977b6ea91ca5c1e859b886b5334c42d80e8
@@ -33,7 +40,7 @@ EOF
 chmod +x ~/.local/bin/fast-downward
 ```
 
-2. Sync dependencies and run the benchmark goal `at cup storage` in dry-run mode:
+3. Sync dependencies and run the benchmark goal `at cup storage` in dry-run mode:
 
 ```bash
 uv sync --locked --all-groups
@@ -229,7 +236,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for local test and container comm
 
 ## Authors
 
-Developed for the Artificial Intelligence for Robotics course (`MCTR 912`, Winter 2025) at the German University in Cairo (GUC):
+Developed at the German University in Cairo (GUC), Winter 2025:
 
 | Name | Affiliation |
 |---|---|
@@ -249,7 +256,7 @@ If you use this repository or paper, cite it via [`CITATION.cff`](CITATION.cff) 
   author={Abdelmalak, Andrew Khalil and Boules, Daniel George and Girgis, David Louis and Yacoub, Samir Sameh and Youssry, Youssef},
   year={2025},
   howpublished={\url{https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot}},
-  note={German University in Cairo, course MCTR 912}
+  note={German University in Cairo}
 }
 ```
 
