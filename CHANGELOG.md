@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/spec-2
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-14
+
+### Added
+- A project site on GitHub Pages: an interactive apartment plan replay with recorded Fast Downward plans and a live occupancy map with metre axes, plus an "Ask the paper" browser search with a pinned PDF viewer.
+
+### Changed
+- The README quick start has a clone step, and the course code is removed.
+- The paper TeX sources are marked as documentation for GitHub language statistics.
+- Development dependency: ruff 0.17.5.
+
 ## [1.1.0] - 2026-11-14
 
 ### Added
@@ -41,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/spec-2
 
 - Initial PDDL planning pipeline (`planning/`), ROS 2 Humble navigation and gripper client nodes (`ros/tb3_service_robot/`), custom Gazebo world and SLAM map assets (`ros/tb3_course_assets/`), and IEEE conference paper (`docs/AI_Robotics_Planning.pdf`).
 
-[Unreleased]: https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/andrew-abdelmalak/turtlebot3-ai-service-robot/releases/tag/v1.0.0
