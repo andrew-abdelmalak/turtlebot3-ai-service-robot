@@ -71,34 +71,55 @@ uv run tb3-planner --dry-run
 
 Running the physical simulation requires Ubuntu 22.04 with ROS 2 Humble, Gazebo Classic, Nav2 (`nav2_simple_commander`), and the Robotis `turtlebot3_simulations` and `turtlebot3_manipulation_*` packages installed.
 
-1. Build and source our ROS 2 package `tb3_service_robot`:
+1. Complete the quick start above. From the clone root, build our ROS 2 package `tb3_service_robot`:
 
 ```bash
 mkdir -p ~/tb3_ws/src
-ln -s "$(pwd)/ros/tb3_service_robot" ~/tb3_ws/src/tb3_service_robot
+ln -s "$PWD/ros/tb3_service_robot" ~/tb3_ws/src/tb3_service_robot
 cd ~/tb3_ws
 source /opt/ros/humble/setup.bash
 colcon build --packages-select tb3_service_robot
 source install/setup.bash
 ```
 
-2. Launch Gazebo, MoveIt servo, and Nav2 with the custom apartment SLAM map (`ros/tb3_course_assets/maps/map.yaml`) in three terminals:
+2. In **each of the four terminals**, start in the clone root (the directory containing `pyproject.toml`). Save its absolute path and source both ROS environments:
 
 ```bash
-# Terminal 1: Gazebo simulation (custom apartment world assets live in ros/tb3_course_assets/)
-ros2 launch turtlebot3_manipulation_gazebo gazebo.launch.py
+repo="$PWD"
+source /opt/ros/humble/setup.bash
+source ~/tb3_ws/install/setup.bash
+```
 
+3. **Terminal 1:** Make the `tb3_house_custom` model visible to Gazebo and inspect the installed launcher's arguments:
+
+```bash
+export GAZEBO_MODEL_PATH="$repo/ros/tb3_course_assets/models${GAZEBO_MODEL_PATH:+:$GAZEBO_MODEL_PATH}"
+ros2 launch turtlebot3_manipulation_gazebo gazebo.launch.py --show-args
+```
+
+Configure the external Gazebo launcher to load `$repo/ros/tb3_course_assets/worlds/my_house.world`. If it exposes a `world` argument, use the command below. Otherwise use the world argument it lists, or set the world path in a local copy of the launcher. The default world may differ from the map used by Nav2.
+
+```bash
+ros2 launch turtlebot3_manipulation_gazebo gazebo.launch.py \
+  world:="$repo/ros/tb3_course_assets/worlds/my_house.world"
+```
+
+4. Start the arm controller and navigation in separate terminals:
+
+```bash
 # Terminal 2: MoveIt servo for OpenManipulator arm control
 ros2 launch turtlebot3_manipulation_moveit_config servo.launch.py
 
 # Terminal 3: Nav2 navigation stack with our apartment map
+cd "$repo"
 ros2 launch turtlebot3_manipulation_navigation2 navigation2.launch.py \
-  map_yaml_file:="$(pwd)/ros/tb3_course_assets/maps/map.yaml"
+  map_yaml_file:="$repo/ros/tb3_course_assets/maps/map.yaml"
 ```
 
-3. Run the live planning CLI in a fourth terminal (with `tb3_ws/install/setup.bash` sourced):
+5. **Terminal 4:** Run the live planning CLI from the clone so `uv` finds `pyproject.toml`:
 
 ```bash
+cd "$repo"
 uv run tb3-planner
 ```
 
@@ -181,7 +202,7 @@ All six room coordinates in [`planning/src/world_model.py`](planning/src/world_m
 - **Gazebo Classic simulation (original project evaluation)**: We validated multi-room Nav2 navigation (`0.30` m tolerance), three-phase OpenManipulator pick-and-place, and end-to-end execution of `at cup storage` in Gazebo with a simulated TurtleBot3 base and OpenManipulator arm (documented in [our paper](docs/AI_Robotics_Planning.pdf)).
 - **Automated CI checks (run on every pull request without hardware or Gazebo GUI)**:
   - `uv run ruff check .` and `uv run ruff format --check .`
-  - `uv run pytest -v`: 21 tests covering KB preconditions, PDDL generation, goal validation, plan parsing, closed-loop failure handling, stubbed ROS 2 node exit codes, SLAM occupancy-grid coordinate validation, XML/SDF well-formedness, and real Fast Downward integration runs.
+  - `uv run pytest -v`: 31 tests. The 21 planning and robotics tests cover KB preconditions, PDDL generation, goal validation, plan parsing, closed-loop failure handling, stubbed ROS 2 node exit codes, SLAM occupancy-grid coordinate validation, XML/SDF well-formedness, and real Fast Downward integration runs. The other 10 check the site and paper search.
   - `colcon build` and `colcon test` inside a pinned `ros:humble-ros-base` container (`test_copyright`, `test_flake8`, `test_pep257`).
   - TeX Live 2025 PDF build (`latexmk -pdf`) of `paper/AI_Robotics_Planning.tex`.
 
@@ -199,7 +220,7 @@ All six room coordinates in [`planning/src/world_model.py`](planning/src/world_m
 .
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml                  # Ruff, 21 pytest + Fast Downward tests, ROS 2 Humble colcon build/test
+│   │   ├── ci.yml                  # Ruff, 31 pytest checks including Fast Downward, ROS 2 Humble colcon build/test
 │   │   └── paper.yml               # TeX Live 2025 pdfLaTeX build for paper/
 │   ├── ISSUE_TEMPLATE/             # Bug report and question forms
 │   ├── CONTRIBUTING.md
