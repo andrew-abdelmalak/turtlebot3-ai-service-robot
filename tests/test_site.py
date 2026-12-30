@@ -5,8 +5,12 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+import pytest
+
+from scripts import fetch_vendor
 from tools.export_site_data import (
     build_slam_map_payload,
     classify_trinary_pixel,
@@ -130,6 +134,9 @@ def test_ask_the_paper_assets_and_markup() -> None:
     assert len(index["passages"]) > 0
 
     vendor = json.loads((REPO_ROOT / "scripts" / "vendor.json").read_text(encoding="utf-8"))
+    deps = json.loads((REPO_ROOT / "package.json").read_text(encoding="utf-8"))["dependencies"]
+    versions = {entry["package"]: entry["version"] for entry in vendor["files"]}
+    assert deps.items() <= versions.items(), "Run python3 scripts/fetch_vendor.py --update"
     paths = {entry["path"] for entry in vendor["files"]}
     assert {
         "transformers/transformers.min.js",
@@ -138,3 +145,14 @@ def test_ask_the_paper_assets_and_markup() -> None:
     } <= paths
     for entry in vendor["files"]:
         assert re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]), f"Bad sha256 for {entry['path']}"
+
+
+def test_vendor_rejects_stale_digest(tmp_path: Path) -> None:
+    """Do not publish a library whose bytes differ from the approved manifest."""
+    with (
+        patch.object(fetch_vendor, "package", return_value=(None, {})),
+        patch.object(fetch_vendor, "_read", return_value=b"unexpected content"),
+        pytest.raises(SystemExit, match="sha256 does not match"),
+    ):
+        fetch_vendor.fetch(tmp_path)
+    assert not list(tmp_path.iterdir())
