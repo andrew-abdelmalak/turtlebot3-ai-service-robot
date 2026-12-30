@@ -218,7 +218,7 @@ Holding: None</span>   cup: storage</pre>
       <div><strong>8 steps</strong><span>optimal plan for <code>at cup storage</code> (cost 8, 5 rooms)</span></div>
       <div><strong>6 rooms</strong><span>5 doorways, 10 tracked objects in <code>world_model.py</code></span></div>
       <div><strong>0.30 m</strong><span>Nav2 arrival tolerance in <code>navigation_node.py</code></span></div>
-      <div><strong>31 tests</strong><span>pytest suite in CI, plus ROS 2 <code>colcon test</code></span></div>
+      <div><strong>37 tests</strong><span>pytest suite in CI, plus ROS 2 <code>colcon test</code></span></div>
     </div>
 
     <div class="two">
@@ -387,7 +387,7 @@ Holding: None</span>   cup: storage</pre>
           <tr><td>Multi-room Nav2 navigation with 0.30 m arrival tolerance.</td><td><code>navigation_node.py</code>; paper Fig. 3</td><td><span class="tag gz">Gazebo</span></td></tr>
           <tr><td>Three-phase OpenManipulator pick-and-place using fixed joint presets.</td><td><code>gripper_node.py</code>; paper Fig. 4</td><td><span class="tag gz">Gazebo</span></td></tr>
           <tr><td>End-to-end execution of <code>at cup storage</code> across five rooms.</td><td>Paper Sec. IV-C and Fig. 2</td><td><span class="tag gz">Gazebo</span></td></tr>
-          <tr><td>Fast Downward finds minimum-cost plans for all three goal types.</td><td>31 pytest tests in CI; six runs in <code>data/plans.json</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
+          <tr><td>Fast Downward finds minimum-cost plans for all three goal types.</td><td>37 pytest tests in CI; six runs in <code>data/plans.json</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
           <tr><td>Knowledge base mutates only on exit code 0 and aborts on failure.</td><td><code>test_closed_loop_aborts_without_mutating_kb_after_failed_step</code></td><td><span class="tag ci">CI</span><span class="tag rec">Recorded</span></td></tr>
           <tr><td>ROS 2 nodes return exit code 1 when Nav2 or arm/gripper actions fail.</td><td>Unit tests with stubbed ROS 2 clients; <code>colcon build</code> and <code>colcon test</code> in Humble container</td><td><span class="tag ci">CI</span></td></tr>
           <tr><td>All six room coordinates land on free cells (pixel 254) of <code>map.pgm</code>.</td><td><code>test_room_coordinates_land_on_free_space_in_slam_map</code></td><td><span class="tag ci">CI</span></td></tr>
