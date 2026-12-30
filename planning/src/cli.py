@@ -112,7 +112,7 @@ def plan_and_execute_goal(
     plan = parse_plan(plan_output)
 
     # Fallback: if the planner failed while holding an item, try dropping it first.
-    if (status != 0 or not plan) and kb.holding is not None:
+    if status != 0 and kb.holding is not None:
         drop_step = ["place", kb.holding, kb.robot_room]
         temp_kb = copy.deepcopy(kb)
         temp_kb.apply_place(temp_kb.holding)
@@ -122,9 +122,9 @@ def plan_and_execute_goal(
             problem_path=resolved_problem_path,
             output_dir=out_dir,
         )
-        replanned = parse_plan(plan_output)
-        if status == 0 and replanned:
-            plan = [drop_step, *replanned]
+        if status == 0:
+            # The retry starts after placement, even if that alone meets the goal.
+            plan = [drop_step, *parse_plan(plan_output)]
 
     if status != 0:
         print(f"Planner did not return a plan. See {Path(output_dir) / 'plan.txt'} for details.")

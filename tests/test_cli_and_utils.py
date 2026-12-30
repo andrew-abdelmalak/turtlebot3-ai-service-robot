@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
+
+import pytest
 
 from planning.src.cli import parse_goal_input, plan_and_execute_goal, run_cli
 from planning.src.kb import KnowledgeBase
@@ -113,6 +115,43 @@ def test_holding_object_does_not_replan_when_first_plan_succeeds(tmp_path: Path)
     assert mock_planner.call_count == 1
     assert kb.holding == "phone"
     assert kb.objects["bottle"] == "livingroom"
+
+
+PLACE = call("place", ["cup", "kitchen"], dry_run=False)
+MOVE = call("move", ["kitchen", "diningroom"], dry_run=False)
+EMPTY = (0, "; cost = 0\n")
+FAIL = (1, "")
+SUFFIX = (0, "(move kitchen diningroom)\n")
+
+
+@pytest.mark.parametrize(
+    ("goal", "answers", "confirmed", "calls", "success"),
+    [
+        ("holding cup", [EMPTY], [], [], True),
+        ("at cup kitchen", [FAIL, EMPTY], [True], [PLACE], True),
+        ("robot-at diningroom", [FAIL, SUFFIX], [True, True], [PLACE, MOVE], True),
+        ("robot-at diningroom", [FAIL, SUFFIX], [False], [PLACE], False),
+        ("at cup kitchen", [FAIL, FAIL], [], [], False),
+    ],
+)
+def test_held_goal(tmp_path: Path, goal: str, answers: list, confirmed: list, calls: list, success: bool) -> None:
+    """A successful retry assumes the held item has already been put down."""
+    kb = KnowledgeBase(World())
+    kb.apply_move("diningroom")
+    kb.apply_move("kitchen")
+    kb.apply_pick("cup")
+    with (
+        patch("planning.src.cli.run_planner", side_effect=answers) as planner,
+        patch("planning.src.cli.execute_action", side_effect=confirmed) as execute,
+    ):
+        assert plan_and_execute_goal(kb, goal, interactive=False, output_dir=tmp_path) is success
+    assert planner.call_count == len(answers)
+    assert execute.call_args_list == calls
+    assert kb.robot_room == ("diningroom" if MOVE in calls else "kitchen")
+    if success and PLACE in calls:
+        assert kb.holding is None and kb.objects["cup"] == "kitchen"
+    else:
+        assert kb.holding == "cup"
 
 
 def test_cli_non_interactive_dry_run_and_eof_exit(tmp_path: Path) -> None:
